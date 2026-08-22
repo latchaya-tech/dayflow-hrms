@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --df-background: #f8fafc;
+    --df-surface: #ffffff;
+    --df-primary: #2563eb;
+    --df-accent: #4f46e5;
+    --df-text: #0f172a;
+    --df-muted: #64748b;
+    --df-border: #e2e8f0;
+    --df-success: #16a34a;
+    --df-warning: #d97706;
+    --df-error: #dc2626;
+    color-scheme: light;
+  }
+
+  :root.dark {
+    --df-background: #0b1120;
+    --df-surface: #111827;
+    --df-primary: #3b82f6;
+    --df-accent: #6366f1;
+    --df-text: #f8fafc;
+    --df-muted: #94a3b8;
+    --df-border: #1e293b;
+    --df-success: #22c55e;
+    --df-warning: #f59e0b;
+    --df-error: #ef4444;
+    color-scheme: dark;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--df-background);
+  color: var(--df-text);
+  @apply transition-colors duration-200;
+}
+
+/* Shared atmospheric backgrounds for public authentication surfaces. */
+.landing-violet-bg {
+  background-color: #f8fafc;
+  background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 38%),
+    radial-gradient(circle at 82% 10%, rgba(79, 70, 229, 0.16), transparent 34%),
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+.dark .landing-violet-bg {
+  background-color: #0b1120;
+  background-image: linear-gradient(135deg, rgba(59, 130, 246, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 10%, rgba(99, 102, 241, 0.2), transparent 35%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+.marble-bg {
+  background-color: #f8fafc;
+  background-image: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.18), transparent 32%),
+    radial-gradient(circle at 88% 82%, rgba(79, 70, 229, 0.14), transparent 34%),
+    linear-gradient(135deg, #f8fafc 0%, #eef4ff 100%);
+}
+
+.dark .marble-bg {
+  background-color: #0b1120;
+  background-image: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.3), transparent 32%),
+    radial-gradient(circle at 88% 82%, rgba(99, 102, 241, 0.25), transparent 34%),
+    linear-gradient(135deg, #0b1120 0%, #111827 100%);
+}
+
+.frosted-glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.32);
+  color: #0f172a;
+}
+
+.dark .frosted-glass-card {
+  background: rgba(17, 24, 39, 0.78);
+  border-color: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 25px 50px -12px rgba(2, 6, 23, 0.6), inset 0 1px 1px rgba(148, 163, 184, 0.08);
+  color: #f8fafc;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid #1e293b;
+  color: #f8fafc;
+}
+
+.glass-input {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+.dark .glass-input {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+}
+
+.btn-cyan-glow {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.24);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-cyan-glow:hover {
+  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.34);
+  transform: translateY(-1px);
+}
+
+.btn-violet-glow {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.24);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-violet-glow:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34);
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-slate-700;
+}
